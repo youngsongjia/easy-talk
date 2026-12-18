@@ -37,3 +37,9 @@ printf '可以。' | python3 easy-talk/scripts/check_length.py --limit 80
 ```
 
 省略 `--limit` 时读取默认值。通过返回 0，超限返回 1，输入错误返回 2。技能要求回答者超限重写，脚本只校验字数，不拦截消息发送。
+
+## 下载与许可
+
+[下载 easy talk v1.0.1](https://github.com/youngsongjia/easy-talk/releases/tag/v1.0.1)。解压后将 `easy-talk` 文件夹放入 `~/.agents/skills/`，在 Codex 中手动调用 `$easy-talk`。如果已有同名技能，请先核对版本。
+
+本项目采用 [MIT 许可证](LICENSE)，适用于仓库中的技能说明、配置和检查脚本，包括 v1.0.1。分发时请保留版权声明及许可文本。
