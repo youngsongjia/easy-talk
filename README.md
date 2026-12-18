@@ -1,26 +1,48 @@
 # easy talk
 
-仅手动调用的 Codex 极简回答技能。默认回复正文最多 300 字。结论放在开头，保留影响决策的条件、风险与证据。独立交付物按原要求保留完整内容。
+**想得深入，说得简明。**<br>
+**Think deeply. Answer clearly and briefly.**
 
-> 思考必须专业、全面、深入；表达必须准确、直观、极简。压缩表达，绝不降低思考质量，不遗漏关键信息。
+easy talk 是一款手动调用的 Codex 技能。先给结论，再单列会影响决定的条件和风险。默认每次回复最多 300 个非空白字符，可按需调整。单独交付的报告和附件仍按你的要求写完整。
 
-首层直接回答，重要信息单列提醒。具体内容、详细解释与证据放在同一回答的第二层。重要细节仅见附件时，首层说明影响并明确建议阅读，附上对应入口。
+easy talk is a Codex skill you invoke manually. It leads with the answer and flags conditions and risks that could change your decision. Replies default to a limit of 300 non-whitespace characters. You can adjust the limit, and separate reports and attachments keep their requested length.
 
-## 使用
+## 回答示例 · Example
 
-安装后在消息中选择或输入 `$easy-talk`，再写问题。
+> **你**　`$easy-talk 报价在预算内，但没算运费。今天能签吗？`<br>
+> **回答**　建议先确认含运费的总价再签。<br>
+> **重要提醒**　运费可能让总价超出预算。请供应商补一份含运费的报价。
 
-| 要求 | 示例 |
+> **You**　`$easy-talk The quote is within budget but excludes shipping. Can we sign today?`<br>
+> **Reply**　Confirm the total cost before signing.<br>
+> **Important**　Shipping could put you over budget. Ask the supplier for a quote that includes it.
+
+需要展开时，解释和证据放在同一回复的下一层。关键细节在附件里时，开头会说明影响，并指明应读的章节或页码。
+
+When you need more detail, the explanation and evidence follow the short answer. If a key detail is in an attachment, the opening tells you why it matters and where to look.
+
+## 使用 · Usage
+
+安装后选择或输入 `$easy-talk`，再写问题。默认只对本轮生效。<br>
+After installation, select or type `$easy-talk` before your question. By default, it applies to one reply.
+
+| 中文 | English |
 | --- | --- |
-| 默认上限 | `$easy-talk 现在能交付吗？` |
-| 单次调整 | `$easy-talk 本次 80 字以内，说清楚主要风险。` |
-| 对话内调整 | `$easy-talk 本对话 150 字以内。` |
-| 临时展开 | `$easy-talk 本次不限字数，举例解释。` |
-| 恢复 | `$easy-talk 恢复默认字数。` |
+| `$easy-talk 现在能交付吗？` | `$easy-talk Can we deliver now?` |
+| `$easy-talk 本次 80 字以内，说清楚主要风险。` | `$easy-talk Explain the main risk in 80 characters or fewer this time.` |
+| `$easy-talk 本对话每次回复限 150 字。` | `$easy-talk Keep each reply in this chat to 150 characters or fewer.` |
+| `$easy-talk 本次不限字数，举例解释。` | `$easy-talk Skip the limit this time and explain with an example.` |
+| `$easy-talk 恢复默认字数。` | `$easy-talk Restore the default character limit.` |
 
-## 本机安装
+## 安装 · Installation
 
-在仓库根目录将整个 `easy-talk/` 目录放进个人技能目录。以下命令只在没有同名入口时新建链接。
+[下载 / Download v1.1.0](https://github.com/youngsongjia/easy-talk/releases/tag/v1.1.0)
+
+解压后将 `easy-talk` 文件夹放入 `~/.agents/skills/`。若已有同名技能，先核对版本。<br>
+Unzip the download and place the `easy-talk` folder in `~/.agents/skills/`. If it already exists, check the installed version first.
+
+也可在仓库根目录运行以下命令创建符号链接。已有文件或链接会保留。<br>
+Alternatively, run these commands from the repository root to create a symbolic link. Existing files and links are left untouched.
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
@@ -30,20 +52,23 @@ if [ ! -e "$dest" ] && [ ! -L "$dest" ]; then
 fi
 ```
 
-[入口策略](easy-talk/agents/openai.yaml) 关闭隐式调用。[技能说明](easy-talk/SKILL.md) 的 `default_chars` 设置默认上限。需要永久调整时修改这个值。临时调整无需改文件。
+[入口配置](easy-talk/agents/openai.yaml)关闭了自动调用。要永久调整上限，请修改[技能说明](easy-talk/SKILL.md)中的 `default_chars`。<br>
+The [configuration](easy-talk/agents/openai.yaml) disables automatic activation. To change the default limit permanently, edit `default_chars` in [SKILL.md](easy-talk/SKILL.md).
 
-## 检查字数
+## 检查字数 · Check reply length
 
-用 Python 3 读取标准输入中的可见正文。标点和字母计入，空白不计。请移除排版标记和链接的隐藏地址。
+用 Python 3 检查可见正文。每个汉字、字母、数字和标点各计一个字符，空白不计。请先去掉排版标记和隐藏的链接地址。<br>
+Use Python 3 to check the visible text. Each Chinese character, letter, digit, or punctuation mark counts as one character. Whitespace is ignored. Remove formatting markup and hidden link URLs first.
 
 ```sh
 printf '可以。' | python3 easy-talk/scripts/check_length.py --limit 80
+printf 'Yes.' | python3 easy-talk/scripts/check_length.py --limit 80
 ```
 
-省略 `--limit` 时读取默认值。通过返回 0，超限返回 1，输入错误返回 2。技能要求回答者超限重写，脚本只校验字数，不拦截消息发送。
+省略 `--limit` 时使用默认值。退出码为 0（通过）、1（超限）或 2（输入错误）。脚本只检查长度，超限时由助手重写。<br>
+Omit `--limit` to use the default. Exit codes are 0 for success, 1 for an overlong reply, and 2 for invalid input. The script only checks length. The assistant rewrites replies that exceed the limit.
 
-## 下载与许可
+## 许可 · License
 
-[下载 easy talk v1.1.0](https://github.com/youngsongjia/easy-talk/releases/tag/v1.1.0)。解压后将 `easy-talk` 文件夹放入 `~/.agents/skills/`，在 Codex 中手动调用 `$easy-talk`。如果已有同名技能，请先核对版本。
-
-本项目采用 [MIT 许可证](LICENSE)，适用于仓库中的技能说明、配置和检查脚本，包括 v1.0.1。分发时请保留版权声明及许可文本。
+[MIT 许可证](LICENSE)适用于技能说明、配置和检查脚本，包括 v1.0.1。分发时请保留版权声明和许可文本。<br>
+The [MIT License](LICENSE) covers the skill instructions, configuration, and length checker, including v1.0.1. Keep the copyright notice and license text when redistributing.
