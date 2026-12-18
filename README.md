@@ -36,7 +36,7 @@ After installation, select or type `$easy-talk` before your question. By default
 
 ## 安装 · Installation
 
-[下载 / Download v1.1.0](https://github.com/youngsongjia/easy-talk/releases/tag/v1.1.0)
+[下载 / Download v1.1.1](https://github.com/youngsongjia/easy-talk/releases/tag/v1.1.1)
 
 解压后将 `easy-talk` 文件夹放入 `~/.agents/skills/`。若已有同名技能，先核对版本。<br>
 Unzip the download and place the `easy-talk` folder in `~/.agents/skills/`. If it already exists, check the installed version first.
