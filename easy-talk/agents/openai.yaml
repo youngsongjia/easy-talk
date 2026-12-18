@@ -1,0 +1,6 @@
+interface:
+  display_name: "easy talk"
+  short_description: "先讲结论，保留关键条件和附件提醒，支持按次或按对话调整字数"
+  default_prompt: "用 $easy-talk 极简回答我的问题，保留影响决定的关键信息。"
+policy:
+  allow_implicit_invocation: false
